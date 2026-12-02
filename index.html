@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia Fácil Digital - Ajuda na Internet</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Barra Superior de Acessibilidade -->
+    <header class="barra-acessibilidade">
+        <div class="container topo-flex">
+            <div class="logo-area">
+                <h1>📱 Guia Fácil Digital</h1>
+                <p>A internet explicada sem complicação</p>
+            </div>
+            <div class="controles-fonte">
+                <button onclick="mudarTamanhoFonte(-2)" aria-label="Diminuir tamanho da letra">A-</button>
+                <button onclick="mudarTamanhoFonte(2)" aria-label="Aumentar tamanho da letra">A+</button>
+                <button onclick="alternarContraste()" class="btn-contraste">🌓 Alto Contraste</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Seção de Ajuda Rápida / Emergência -->
+        <section class="card destaque-ajuda">
+            <h2>🆘 Precisa de ajuda agora?</h2>
+            <p>Configure o telefone de um familiar ou pessoa de confiança para ligar com um clique:</p>
+            <div class="contato-config">
+                <input type="text" id="nomeContato" placeholder="Nome (ex: Filho João)" aria-label="Nome do contato de confiança">
+                <input type="tel" id="telContato" placeholder="Telefone com DDD (ex: 11999999999)" aria-label="Telefone do contato">
+                <button onclick="salvarContato()" class="btn-primario">Salvar Contato</button>
+            </div>
+            <div id="areaLigacao" class="area-ligacao oculto">
+                <a id="linkLigar" href="#" class="btn-emergencia">📞 Ligar para <span id="nomeExibido"></span></a>
+            </div>
+        </section>
+
+        <!-- Menu de Guias Passo a Passo -->
+        <section class="card">
+            <h2>📖 O que você quer aprender hoje?</h2>
+            <div class="botoes-guias">
+                <button onclick="mostrarGuia('whatsapp')" class="btn-guia">💬 Usar o WhatsApp</button>
+                <button onclick="mostrarGuia('pix')" class="btn-guia">💸 Fazer PIX com Segurança</button>
+                <button onclick="mostrarGuia('uber')" class="btn-guia">🚗 Pedir Carro (Uber/99)</button>
+                <button onclick="mostrarGuia('fotos')" class="btn-guia">📸 Enviar Fotos</button>
+            </div>
+
+            <div id="conteudoGuia" class="box-tutorial">
+                <p class="aviso-inicial">👆 Toque em um dos botões acima para ver o passo a passo bem explicado.</p>
+            </div>
+        </section>
+
+        <!-- Detector de Golpes -->
+        <section class="card card-alerta">
+            <h2>🛡️ Detector de Golpes: É seguro clicar?</h2>
+            <p>Recebeu uma mensagem estranha? Marque o que aparece nela:</p>
+            
+            <div class="checklist-golpe">
+                <label><input type="checkbox" class="check-golpe"> Pede dinheiro urgente ou transferência PIX</label>
+                <label><input type="checkbox" class="check-golpe"> Diz que você ganhou um prêmio ou dinheiro esquecido</label>
+                <label><input type="checkbox" class="check-golpe"> Pede código de 6 dígitos enviado por SMS</label>
+                <label><input type="checkbox" class="check-golpe"> É um número desconhecido dizendo "Oi pai/mãe, mudei de número"</label>
+                <label><input type="checkbox" class="check-golpe"> Tem um link estranho pedindo senha do banco</label>
+            </div>
+
+            <button onclick="verificarGolpe()" class="btn-primario">Analisar Mensagem</button>
+            <div id="resultadoGolpe" class="resultado-golpe"></div>
+        </section>
+
+        <!-- Dicionário da Internet -->
+        <section class="card">
+            <h2>📚 Dicionário da Internet (Sem palavras difíceis)</h2>
+            <div class="grid-dicionario">
+                <div class="termo">
+                    <strong>Link:</strong> É um texto colorido ou botão que, quando você toca nele, leva você para outra página ou vídeo.
+                </div>
+                <div class="termo">
+                    <strong>Wi-Fi:</strong> É a internet sem fio da sua casa. Quando está ligada, você não gasta os créditos do seu celular.
+                </div>
+                <div class="termo">
+                    <strong>Nuvem (Cloud):</strong> É um lugar seguro na internet onde suas fotos e contatos ficam guardados, mesmo se você trocar de celular.
+                </div>
+                <div class="termo">
+                    <strong>App (Aplicativo):</strong> São os programinhas instalados no seu celular, como o WhatsApp, o banco ou o YouTube.
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="rodape">
+        <p>Guia Fácil Digital • Feito para navegar com tranquilidade e segurança.</p>
+    </footer>
+
+    <script>
+        // Controle de tamanho da fonte
+        let tamanhoAtual = 18;
+        function mudarTamanhoFonte(delta) {
+            tamanhoAtual = Math.min(28, Math.max(14, tamanhoAtual + delta));
+            document.documentElement.style.fontSize = tamanhoAtual + 'px';
+        }
+
+        // Modo Alto Contraste
+        function alternarContraste() {
+            document.body.classList.toggle('alto-contraste');
+        }
+
+        // Salvar contato de emergência no navegador
+        function salvarContato() {
+            const nome = document.getElementById('nomeContato').value.trim();
+            const tel = document.getElementById('telContato').value.replace(/\D/g, '');
+            
+            if (!nome || tel.length < 8) {
+                alert('Por favor, digite o nome e um número de telefone válido com DDD.');
+                return;
+            }
+
+            localStorage.setItem('contatoNome', nome);
+            localStorage.setItem('contatoTel', tel);
+            carregarContato();
+        }
+
+        function carregarContato() {
+            const nome = localStorage.getItem('contatoNome');
+            const tel = localStorage.getItem('contatoTel');
+            if (nome && tel) {
+                document.getElementById('nomeExibido').textContent = nome;
+                document.getElementById('linkLigar').href = 'tel:' + tel;
+                document.getElementById('areaLigacao').classList.remove('oculto');
+            }
+        }
+        window.onload = carregarContato;
+
+        // Conteúdo dos Tutoriais
+        const tutoriais = {
+            whatsapp: {
+                titulo: '💬 Como enviar áudio e mensagens no WhatsApp',
+                passos: [
+                    'Abra o aplicativo verde com o símbolo de telefone (WhatsApp).',
+                    'Toque no nome da pessoa com quem você quer conversar.',
+                    'Para escrever: toque na caixa branca "Mensagem", digite e toque na setinha verde.',
+                    'Para mandar áudio: segure o dedo no botão do microfone verde, fale perto do celular e solte quando terminar.'
+                ]
+            },
+            pix: {
+                titulo: '💸 Como fazer um PIX sem cair em golpes',
+                passos: [
+                    'Entre apenas no aplicativo oficial do seu banco.',
+                    'Toque na opção "Área PIX" e depois em "Transferir".',
+                    'Digite a chave PIX (CPF, e-mail ou telefone) e o valor.',
+                    'ATENÇÃO: Antes de colocar sua senha, confira na tela se o NOME COMPLETO da pessoa ou loja está correto.'
+                ]
+            },
+            uber: {
+                titulo: '🚗 Como pedir um carro pelo aplicativo',
+                passos: [
+                    'Abra o aplicativo Uber ou 99 com a internet ligada.',
+                    'Toque em "Para onde?" e digite o endereço ou nome do local (ex: Hospital Santa Casa).',
+                    'Confira se o endereço onde você está esperando está certo.',
+                    'Toque em "Confirmar" e anote a PLACA e a COR do carro antes de entrar.'
+                ]
+            },
+            fotos: {
+                titulo: '📸 Como enviar uma foto da galeria',
+                passos: [
+                    'Entre na conversa do WhatsApp da pessoa escolhida.',
+                    'Toque no ícone de clipe de papel (📎) ou câmera ao lado de onde você digita.',
+                    'Escolha "Galeria" e toque na foto que deseja mandar.',
+                    'Toque no botão verde com a seta para enviar.'
+                ]
+            }
+        };
+
+        function mostrarGuia(tema) {
+            const guia = tutoriais[tema];
+            const listaHtml = guia.passos.map((passo, index) => 
+                `<li><strong>Passo ${index + 1}:</strong> ${passo}</li>`
+            ).join('');
+
+            document.getElementById('conteudoGuia').innerHTML = `
+                <h3>${guia.titulo}</h3>
+                <ol class="lista-passos">${listaHtml}</ol>
+            `;
+        }
+
+        // Verificador de Golpes
+        function verificarGolpe() {
+            const marcados = document.querySelectorAll('.check-golpe:checked').length;
+            const caixaResultado = document.getElementById('resultadoGolpe');
+
+            if (marcados > 0) {
+                caixaResultado.className = 'resultado-golpe perigo';
+                caixaResultado.innerHTML = '🚨 <strong>CUIDADO! GRANDE CHANCE DE GOLPE!</strong><br>Não clique em nenhum link, não passe códigos e não faça transferências. Ligue para um familiar antes de fazer qualquer coisa.';
+            } else {
+                caixaResultado.className = 'resultado-golpe seguro';
+                caixaResultado.innerHTML = '✅ <strong>Nenhum sinal óbvio marcado</strong>, mas na dúvida, nunca passe senhas ou dados pessoais para estranhos.';
+            }
+        }
+    </script>
+</body>
+</html>
